@@ -1,0 +1,12 @@
+[Unit]
+Description=NAC DOOM game supervisor
+After=tmp.mount
+ConditionPathExists=!/run/prohibit_service_start
+
+[Service]
+Type=simple
+ExecStart=/bin/sh /opt/nac-doom/system/nac-doomd.sh
+TimeoutStopSec=5
+
+[Install]
+WantedBy=oip-cpi-mandatory.target

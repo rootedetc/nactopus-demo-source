@@ -8,5 +8,68 @@
     "official": true,
     "verified": true
   },
-  "packages": []
+  "packages": [
+    {
+      "id": "nac_doom",
+      "name": "NAC DOOM",
+      "author": "rootedetc",
+      "description": "Playable DOOM powered by doomgeneric with a native QtQuick 2.0 multi-touch frontend, USB gamepad support (/dev/input/js0), and flash-safe double-buffered tmpfs rendering (/tmp/nac-doom). Requires a user-supplied IWAD (doom1.wad or freedoom1.wad) in /opt/nac-doom/wad/ and a trusted parking check executable at /opt/nac-doom/system/is-parked when parked_only is enabled. No commercial WADs or stock Peugeot QML files are bundled.",
+      "summary": "Playable DOOM inside PSA NAC with native QtQuick touch controls and USB gamepad support.",
+      "version": "1.1.0",
+      "category": "app",
+      "icon": "payload/icons/nac_doom.png",
+      "icon_url": "https://raw.githubusercontent.com/rootedetc/nactopus-official-repo/main/icons/nac_doom.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/rootedetc/doom-psa-nac/main/assets/gameplay.png",
+        "https://raw.githubusercontent.com/rootedetc/doom-psa-nac/main/assets/menu-tile.png"
+      ],
+      "changelog": [
+        {
+          "version": "1.1.0",
+          "notes": "First official Nactopus package release based on doom-psa-nac v1.1.0 (abc683c): static ARMv7 Cortex-A9 musl engine, native QtQuick 2.0 touch & USB gamepad frontend, and Nactopus-safe systemd/overlay hooks without bundled stock QML or commercial WADs."
+        }
+      ],
+      "firmware": [
+        "44.07.33.32"
+      ],
+      "hardware": [],
+      "conflicts": [],
+      "payload_sha256": "c95d91dd5c31b1990353b48cd77e6f5d382a5587bccde83a2c2b0ef52a208dc7",
+      "requires_reboot": true,
+      "settings_schema": [
+        {
+          "key": "parked_only",
+          "label": "Parked only",
+          "type": "toggle",
+          "default": true
+        },
+        {
+          "key": "sound_enabled",
+          "label": "Sound",
+          "type": "toggle",
+          "default": false
+        },
+        {
+          "key": "usb_gamepad",
+          "label": "USB gamepad",
+          "type": "toggle",
+          "default": true
+        },
+        {
+          "key": "wad_file",
+          "label": "IWAD",
+          "type": "select",
+          "options": [
+            "auto",
+            "doom1.wad",
+            "freedoom1.wad"
+          ],
+          "default": "auto"
+        }
+      ],
+      "example": false,
+      "url": "https://raw.githubusercontent.com/rootedetc/nactopus-official-repo/main/packages/nac_doom-1.1.0.tar.gz",
+      "sha256": "d2a94870750c4c7d8a2f51f9c82eb6b869bb3a7521ff832aaff1f5923edc7cc5"
+    }
+  ]
 }

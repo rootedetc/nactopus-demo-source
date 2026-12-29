@@ -1,0 +1,20 @@
+[Unit]
+Description=NAC DOOM Vehicle Apps overlay (optional, inactive under Nactopus overlay)
+DefaultDependencies=no
+ConditionPathExists=!/run/prohibit_service_start
+ConditionPathExists=/opt/nac-doom/pages/INTERNET_0006SkinLogic.qml
+ConditionPathExists=/opt/nac-doom/pages/pages.txt
+ConditionPathExists=!/opt/nactopus/pages/pages.txt
+After=tmp.mount
+Before=ovip-sys-conn-internet-app.service shutdown.target
+Conflicts=shutdown.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+TimeoutStartSec=25
+ExecStart=/bin/sh -c 'for i in 1 2 3 4 5 6 7 8 9 10; do test -f /opt/nac-doom/system/overlay.sh && break; sleep 1; done; exec /bin/sh /opt/nac-doom/system/overlay.sh start'
+ExecStop=/bin/sh /opt/nac-doom/system/overlay.sh stop
+
+[Install]
+WantedBy=oip-cpi-mandatory.target

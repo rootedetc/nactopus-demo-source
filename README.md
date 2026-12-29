@@ -16,13 +16,22 @@ https://raw.githubusercontent.com/rootedetc/nactopus-official-repo/main/index.js
 
 (Or GitHub shorthand: `https://github.com/rootedetc/nactopus-official-repo`)
 
+## Available Official Packages
+
+| Package | ID | Version | Category | Firmware | Upstream |
+| --- | --- | --- | --- | --- | --- |
+| **NAC DOOM** | `nac_doom` | `1.1.0` | `app` | `44.07.33.32` | [rootedetc/doom-psa-nac](https://github.com/rootedetc/doom-psa-nac) |
+
+> **Note (`nac_doom`):** No commercial WADs (`doom.wad` / `doom2.wad`) or copyrighted Peugeot stock QML files are bundled. Supply your own authorized IWAD (`doom1.wad` or `freedoom1.wad`) in `/opt/nac-doom/wad/` and a trusted parking check executable at `/opt/nac-doom/system/is-parked` when `parked_only` is enabled.
+
 ## Repository layout
 
 ```text
 nactopus-official-repo/
 ├── index.json                  # Official catalog (schema_version: 1)
+├── icons/                      # Hosted PNG icons referenced by icon_url
 ├── packages/                   # Packed .tar.gz release archives
-├── src/                        # Optional package source trees
+├── src/                        # Package source trees
 └── .github/workflows/
     └── validate.yml            # CI catalog validator
 ```
