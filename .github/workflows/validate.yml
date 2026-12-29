@@ -1,0 +1,56 @@
+name: Validate Nactopus Repository
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate index.json
+        run: |
+          python3 - <<'PY'
+          import json
+          import re
+          import sys
+          from pathlib import Path
+
+          ID_RE = re.compile(r"^[a-z][a-z0-9_]{0,63}\Z")
+          VER_RE = re.compile(r"^\d+\.\d+\.\d+\Z")
+          SHA_RE = re.compile(r"^[0-9a-f]{64}\Z")
+          CATS = {"app", "interface", "audio", "camera", "utility"}
+
+          data = json.loads(Path("index.json").read_text(encoding="utf-8"))
+          assert data.get("schema_version") == 1, "schema_version must be 1"
+          assert isinstance(data.get("packages"), list), "packages must be a list"
+
+          seen = set()
+          for pkg in data["packages"]:
+              assert isinstance(pkg, dict), "each package must be an object"
+              pid = pkg.get("id")
+              assert isinstance(pid, str) and ID_RE.match(pid), f"bad id: {pid!r}"
+              assert pid not in seen, f"duplicate package id: {pid}"
+              seen.add(pid)
+              assert isinstance(pkg.get("name"), str) and pkg["name"].strip(), f"{pid}: missing name"
+              assert isinstance(pkg.get("author"), str) and pkg["author"].strip(), f"{pid}: missing author"
+              assert isinstance(pkg.get("description"), str) and pkg["description"].strip(), f"{pid}: missing description"
+              assert isinstance(pkg.get("version"), str) and VER_RE.match(pkg["version"]), f"{pid}: bad version"
+              assert pkg.get("category") in CATS, f"{pid}: bad category"
+              assert isinstance(pkg.get("firmware"), list) and pkg["firmware"], f"{pid}: firmware must be nonempty"
+              assert isinstance(pkg.get("hardware"), list), f"{pid}: hardware must be list"
+              assert isinstance(pkg.get("conflicts"), list), f"{pid}: conflicts must be list"
+              assert isinstance(pkg.get("requires_reboot"), bool), f"{pid}: requires_reboot must be bool"
+              assert isinstance(pkg.get("settings_schema"), list), f"{pid}: settings_schema must be list"
+              is_example = bool(pkg.get("example", False))
+              if not is_example:
+                  url = pkg.get("url")
+                  assert isinstance(url, str) and url.startswith("https://"), f"{pid}: url must be https://"
+                  sha = pkg.get("sha256")
+                  psha = pkg.get("payload_sha256")
+                  assert isinstance(sha, str) and SHA_RE.match(sha) and sha != "0" * 64, f"{pid}: bad sha256"
+                  assert isinstance(psha, str) and SHA_RE.match(psha) and psha != "0" * 64, f"{pid}: bad payload_sha256"
+
+          print(f"index.json valid ({len(seen)} packages)")
+          PY

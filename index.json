@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "repo": {
+    "name": "Official Nactopus Repository",
+    "description": "The official verified Homebrew package repository (source) for Nactopus on PSA NAC Wave 3/4.",
+    "maintainer": "rootedetc",
+    "url": "https://raw.githubusercontent.com/rootedetc/nactopus-official-repo/main/index.json",
+    "official": true,
+    "verified": true
+  },
+  "packages": []
+}
