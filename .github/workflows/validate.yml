@@ -12,15 +12,87 @@ jobs:
       - name: Validate index.json
         run: |
           python3 - <<'PY'
+          import hashlib
+          import io
           import json
           import re
           import sys
+          import tarfile
           from pathlib import Path
+          from urllib.parse import urlparse
 
           ID_RE = re.compile(r"^[a-z][a-z0-9_]{0,63}\Z")
           VER_RE = re.compile(r"^\d+\.\d+\.\d+\Z")
           SHA_RE = re.compile(r"^[0-9a-f]{64}\Z")
           CATS = {"app", "interface", "audio", "camera", "utility"}
+          ROOT = Path(".").resolve()
+
+          def verify_archive(pkg):
+              pid = pkg["id"]
+              parsed = urlparse(pkg["url"])
+              assert parsed.scheme == "https" and parsed.netloc == "raw.githubusercontent.com", \
+                  f"{pid}: url must point at raw.githubusercontent.com"
+              parts = [part for part in parsed.path.split("/") if part]
+              assert len(parts) >= 5 and parts[2] == "main", \
+                  f"{pid}: url must point at a file on the main branch"
+              rel = Path(*parts[3:])
+              assert rel.name.endswith(".tar.gz") and rel.parts[0] == "packages", \
+                  f"{pid}: url must point at packages/*.tar.gz"
+              archive = (ROOT / rel).resolve()
+              assert archive.is_relative_to(ROOT) and archive.is_file(), \
+                  f"{pid}: archive not found in repository: {rel.as_posix()}"
+
+              raw = archive.read_bytes()
+              digest = hashlib.sha256(raw).hexdigest()
+              assert digest == pkg["sha256"], \
+                  f"{pid}: sha256 mismatch for {rel.as_posix()} (index {pkg['sha256']}, actual {digest})"
+
+              files = {}
+              seen_names = set()
+              with tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz") as tf:
+                  for member in tf.getmembers():
+                      name = member.name
+                      assert name and not name.startswith("/") and "\\" not in name, \
+                          f"{pid}: unsafe archive path {name!r}"
+                      assert all(part not in ("", ".", "..") for part in name.split("/")), \
+                          f"{pid}: unsafe archive path {name!r}"
+                      assert "\r" not in name and "\n" not in name and "\0" not in name, \
+                          f"{pid}: unsafe archive path {name!r}"
+                      assert name not in seen_names, f"{pid}: duplicate archive path {name!r}"
+                      seen_names.add(name)
+                      if member.isfile():
+                          extracted = tf.extractfile(member)
+                          assert extracted is not None, f"{pid}: cannot read {name!r}"
+                          files[name] = extracted.read()
+                      else:
+                          assert member.isdir(), f"{pid}: unsupported archive entry {name!r}"
+
+              manifest_raw = files.get("manifest.json")
+              assert manifest_raw is not None, f"{pid}: archive has no manifest.json"
+              try:
+                  manifest = json.loads(manifest_raw.decode("utf-8"))
+              except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+                  raise AssertionError(f"{pid}: archive manifest.json is invalid: {exc}") from exc
+              assert isinstance(manifest, dict), f"{pid}: archive manifest.json must be an object"
+              assert manifest.get("id") == pid, \
+                  f"{pid}: archive manifest id {manifest.get('id')!r} does not match index"
+              assert manifest.get("version") == pkg["version"], \
+                  f"{pid}: archive manifest version {manifest.get('version')!r} does not match index"
+              assert manifest.get("sha256") == pkg["payload_sha256"], \
+                  f"{pid}: archive manifest sha256 does not match index payload_sha256"
+
+              payload_files = sorted(
+                  (name for name in files if name.startswith("payload/")),
+                  key=lambda name: name.encode("utf-8"),
+              )
+              assert payload_files, f"{pid}: archive has no payload files"
+              stream = "".join(
+                  f"{hashlib.sha256(files[name]).hexdigest()}  {name}\n"
+                  for name in payload_files
+              ).encode("utf-8")
+              payload_digest = hashlib.sha256(stream).hexdigest()
+              assert payload_digest == pkg["payload_sha256"], \
+                  f"{pid}: payload_sha256 mismatch for archive (index {pkg['payload_sha256']}, actual {payload_digest})"
 
           data = json.loads(Path("index.json").read_text(encoding="utf-8"))
           assert data.get("schema_version") == 1, "schema_version must be 1"
@@ -51,6 +123,7 @@ jobs:
                   psha = pkg.get("payload_sha256")
                   assert isinstance(sha, str) and SHA_RE.match(sha) and sha != "0" * 64, f"{pid}: bad sha256"
                   assert isinstance(psha, str) and SHA_RE.match(psha) and psha != "0" * 64, f"{pid}: bad payload_sha256"
+                  verify_archive(pkg)
 
           print(f"index.json valid ({len(seen)} packages)")
           PY

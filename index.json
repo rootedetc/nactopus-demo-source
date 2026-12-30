@@ -2,11 +2,11 @@
   "schema_version": 1,
   "repo": {
     "name": "Official Nactopus Repository",
-    "description": "The official verified Homebrew package repository (source) for Nactopus on PSA NAC Wave 3/4.",
+    "description": "Optional demo packages for Nactopus on PSA NAC Wave 3/4.",
     "maintainer": "rootedetc",
     "url": "https://raw.githubusercontent.com/rootedetc/nactopus-official-repo/main/index.json",
     "official": true,
-    "verified": true
+    "verified": false
   },
   "packages": [
     {
@@ -70,6 +70,64 @@
       "example": false,
       "url": "https://raw.githubusercontent.com/rootedetc/nactopus-official-repo/main/packages/nac_doom-1.1.0.tar.gz",
       "sha256": "2c1a17e3b6018944560c9092798aa35f1ba333d277fe3ef3c5416d8d9c21b838"
+    },
+    {
+      "id": "nac_sysinfo",
+      "name": "NAC System Info",
+      "version": "1.1.0",
+      "author": "rootedetc",
+      "description": "A demo utility with a shell script that prints uptime and optional system details. Settings are stored locally. The sample interval demonstrates a slider and does not start a background service.",
+      "category": "utility",
+      "icon": "payload/icon.png",
+      "firmware": [
+        "44.07.33.32"
+      ],
+      "hardware": [],
+      "conflicts": [],
+      "payload_sha256": "b02cf86d5a65f0663453d30e231b20b88500d7359d24235461561341e3beff1a",
+      "requires_reboot": false,
+      "settings_schema": [
+        {
+          "key": "collect_uptime",
+          "label": "Collect uptime",
+          "type": "toggle",
+          "default": true
+        },
+        {
+          "key": "detail_level",
+          "label": "Detail level",
+          "type": "select",
+          "options": [
+            "basic",
+            "full"
+          ],
+          "default": "basic"
+        },
+        {
+          "key": "sample_interval",
+          "label": "Sample interval (s)",
+          "type": "slider",
+          "min": 10,
+          "max": 60,
+          "step": 10,
+          "default": 30
+        }
+      ],
+      "summary": "Show uptime and system details on demand.",
+      "icon_url": "https://raw.githubusercontent.com/rootedetc/nactopus-official-repo/main/icons/nac_sysinfo.png",
+      "changelog": [
+        {
+          "version": "1.1.0",
+          "notes": "Add a sample interval setting to demonstrate slider controls."
+        },
+        {
+          "version": "1.0.0",
+          "notes": "Introduce uptime and detail settings."
+        }
+      ],
+      "example": false,
+      "url": "https://raw.githubusercontent.com/rootedetc/nactopus-official-repo/main/packages/nac_sysinfo-1.1.0.tar.gz",
+      "sha256": "de791a7df87b484d4cbe931dfc474a91fbf2ab08603aed4e30c9d9c4891c7246"
     }
   ]
 }

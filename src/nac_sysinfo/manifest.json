@@ -1,0 +1,55 @@
+{
+  "id": "nac_sysinfo",
+  "name": "NAC System Info",
+  "version": "1.1.0",
+  "author": "rootedetc",
+  "description": "A demo utility with a shell script that prints uptime and optional system details. Settings are stored locally. The sample interval demonstrates a slider and does not start a background service.",
+  "category": "utility",
+  "icon": "payload/icon.png",
+  "firmware": [
+    "44.07.33.32"
+  ],
+  "hardware": [],
+  "conflicts": [],
+  "requires_reboot": false,
+  "settings_schema": [
+    {
+      "key": "collect_uptime",
+      "label": "Collect uptime",
+      "type": "toggle",
+      "default": true
+    },
+    {
+      "key": "detail_level",
+      "label": "Detail level",
+      "type": "select",
+      "options": [
+        "basic",
+        "full"
+      ],
+      "default": "basic"
+    },
+    {
+      "key": "sample_interval",
+      "label": "Sample interval (s)",
+      "type": "slider",
+      "min": 10,
+      "max": 60,
+      "step": 10,
+      "default": 30
+    }
+  ],
+  "summary": "Show uptime and system details on demand.",
+  "sha256": "b02cf86d5a65f0663453d30e231b20b88500d7359d24235461561341e3beff1a",
+  "icon_url": "https://raw.githubusercontent.com/rootedetc/nactopus-official-repo/main/icons/nac_sysinfo.png",
+  "changelog": [
+    {
+      "version": "1.1.0",
+      "notes": "Add a sample interval setting to demonstrate slider controls."
+    },
+    {
+      "version": "1.0.0",
+      "notes": "Introduce uptime and detail settings."
+    }
+  ]
+}
