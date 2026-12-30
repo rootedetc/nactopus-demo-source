@@ -23,7 +23,7 @@
   ],
   "hardware": [],
   "conflicts": [],
-  "sha256": "c95d91dd5c31b1990353b48cd77e6f5d382a5587bccde83a2c2b0ef52a208dc7",
+  "sha256": "ea0898cb0c508cea1e744e45ca4b82715e1816f3a7f6ae489d3df2030a572b9e",
   "requires_reboot": true,
   "settings_schema": [
     {

@@ -34,7 +34,7 @@
       ],
       "hardware": [],
       "conflicts": [],
-      "payload_sha256": "c95d91dd5c31b1990353b48cd77e6f5d382a5587bccde83a2c2b0ef52a208dc7",
+      "payload_sha256": "ea0898cb0c508cea1e744e45ca4b82715e1816f3a7f6ae489d3df2030a572b9e",
       "requires_reboot": true,
       "settings_schema": [
         {
@@ -69,7 +69,7 @@
       ],
       "example": false,
       "url": "https://raw.githubusercontent.com/rootedetc/nactopus-official-repo/main/packages/nac_doom-1.1.0.tar.gz",
-      "sha256": "d2a94870750c4c7d8a2f51f9c82eb6b869bb3a7521ff832aaff1f5923edc7cc5"
+      "sha256": "2c1a17e3b6018944560c9092798aa35f1ba333d277fe3ef3c5416d8d9c21b838"
     }
   ]
 }
