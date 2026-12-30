@@ -17,4 +17,4 @@ gh release create "$tag" --target "$(git rev-parse HEAD)" --title "Official Nact
 
 Add `--draft` to the last command to keep a snapshot private for review. The snapshot contains an unsigned catalog, the package archives and SHA-256 checksums. No publisher key or external build action is required. GitHub requires repository write access to upload releases.
 
-The earlier signed rehearsal drafts use a disposable key. Leave them separate from the public demo feed. Never replace a pinned catalog with an unsigned one.
+Never replace a pinned catalog with an unsigned one.
