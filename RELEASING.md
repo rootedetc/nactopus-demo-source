@@ -1,6 +1,8 @@
 # Publishing the official demo catalog
 
-Nactopus reads the [live index](https://raw.githubusercontent.com/rootedetc/nactopus-official-repo/main/index.json) directly. Pushing the index and its referenced archives together to main updates the store. Keep old archive URLs available for cached indexes and bump the package version whenever archive bytes change.
+This repository is the **pre-installed Official Nactopus Repo** source, separate from the **main built-in source** ([`rootedetc/Nactopus`](https://github.com/rootedetc/Nactopus)), which delivers Nactopus self-updates directly on the NAC and cannot be removed by users. This repository only holds showcase/demo packages (`nac_doom`, `nac_sysinfo`), never core or critical Nactopus dependencies, and serves as the official reference for how to structure and publish a Nactopus repository. Users can disable this source in Sources.
+
+Nactopus reads this source's [live index](https://raw.githubusercontent.com/rootedetc/nactopus-official-repo/main/index.json) directly. Pushing the index and its referenced archives together to main updates the store. Keep old archive URLs available for cached indexes and bump the package version whenever archive bytes change.
 
 ## Create a GitHub snapshot
 
