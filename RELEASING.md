@@ -9,7 +9,7 @@ Nactopus reads this source's [live index](https://raw.githubusercontent.com/root
 From a clean checkout of the published main commit, choose an unused tag and run the following commands. The build creates a new directory and refuses to overwrite an existing one.
 
 ```sh
-tag=v0.3.0
+tag=v0.1.0
 python3 tools/release.py "$tag"
 (cd "dist/$tag" && shasum -a 256 -c SHA256SUMS)
 gh release create "$tag" --target "$(git rev-parse HEAD)" --title "Official Nactopus packages $tag" --generate-notes "dist/$tag"/*
