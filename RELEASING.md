@@ -1,8 +1,8 @@
 # Publishing the Nactopus Demo Repository catalog
 
-This repository is the **Nactopus Demo Repository** (`rootedetc/nactopus-official-repo`), separate from **Nactopus** ([`rootedetc/Nactopus`](https://github.com/rootedetc/Nactopus)), the official built-in source that delivers automatic self-updates to Nactopus itself and cannot be removed by users. This repository only holds showcase/demo packages (`nac_doom`, `nac_sysinfo`), never core or critical Nactopus dependencies, and demonstrates how a clean Nactopus repository and GitHub publishing workflow are structured. Users can disable or remove this source in Sources.
+This repository is the **Nactopus Demo Repository** (`rootedetc/nactopus-demo-repo`), separate from **Nactopus** ([`rootedetc/Nactopus`](https://github.com/rootedetc/Nactopus)), the official built-in source that delivers automatic self-updates to Nactopus itself and cannot be removed by users. This repository only holds showcase/demo packages (`nac_doom`, `nac_sysinfo`), never core or critical Nactopus dependencies, and demonstrates how a clean Nactopus repository and GitHub publishing workflow are structured. Users can disable or remove this source in Sources.
 
-Nactopus reads this source's [live index](https://raw.githubusercontent.com/rootedetc/nactopus-official-repo/main/index.json) directly. Pushing the index and its referenced archives together to main updates the store. Keep old archive URLs available for cached indexes and bump the package version whenever archive bytes change.
+Nactopus reads this source's [live index](https://raw.githubusercontent.com/rootedetc/nactopus-demo-repo/main/index.json) directly. Pushing the index and its referenced archives together to main updates the store. Keep old archive URLs available for cached indexes and bump the package version whenever archive bytes change.
 
 ## Create a GitHub snapshot
 
