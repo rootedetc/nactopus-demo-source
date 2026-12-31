@@ -7,7 +7,7 @@
   "version": "1.1.0",
   "category": "app",
   "icon": "payload/icons/nac_doom.png",
-  "icon_url": "https://raw.githubusercontent.com/rootedetc/nactopus-demo-repo/main/icons/nac_doom.png",
+  "icon_url": "https://raw.githubusercontent.com/rootedetc/nactopus-demo-source/main/icons/nac_doom.png",
   "screenshots": [
     "https://raw.githubusercontent.com/rootedetc/doom-psa-nac/main/assets/gameplay.png",
     "https://raw.githubusercontent.com/rootedetc/doom-psa-nac/main/assets/menu-tile.png"

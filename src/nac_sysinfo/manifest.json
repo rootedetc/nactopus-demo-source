@@ -41,7 +41,7 @@
   ],
   "summary": "Show uptime and system details on demand.",
   "sha256": "b02cf86d5a65f0663453d30e231b20b88500d7359d24235461561341e3beff1a",
-  "icon_url": "https://raw.githubusercontent.com/rootedetc/nactopus-demo-repo/main/icons/nac_sysinfo.png",
+  "icon_url": "https://raw.githubusercontent.com/rootedetc/nactopus-demo-source/main/icons/nac_sysinfo.png",
   "changelog": [
     {
       "version": "1.1.0",

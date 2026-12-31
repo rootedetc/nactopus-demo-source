@@ -4,7 +4,7 @@
     "name": "Nactopus Demo Source",
     "description": "Optional demo packages for Nactopus on PSA NAC (Wave and firmware compatibility is still being tested).",
     "maintainer": "rootedetc",
-    "url": "https://raw.githubusercontent.com/rootedetc/nactopus-demo-repo/main/index.json",
+    "url": "https://raw.githubusercontent.com/rootedetc/nactopus-demo-source/main/index.json",
     "official": true,
     "verified": false
   },
@@ -18,7 +18,7 @@
       "version": "1.1.0",
       "category": "app",
       "icon": "payload/icons/nac_doom.png",
-      "icon_url": "https://raw.githubusercontent.com/rootedetc/nactopus-demo-repo/main/icons/nac_doom.png",
+      "icon_url": "https://raw.githubusercontent.com/rootedetc/nactopus-demo-source/main/icons/nac_doom.png",
       "screenshots": [
         "https://raw.githubusercontent.com/rootedetc/doom-psa-nac/main/assets/gameplay.png",
         "https://raw.githubusercontent.com/rootedetc/doom-psa-nac/main/assets/menu-tile.png"
@@ -68,8 +68,8 @@
         }
       ],
       "example": false,
-      "url": "https://raw.githubusercontent.com/rootedetc/nactopus-demo-repo/main/packages/nac_doom-1.1.0.tar.gz",
-      "sha256": "7c975ef2dceb451789a8cb84bf42d6a23a7a5cd1207e78b2620511b6818cb881"
+      "url": "https://raw.githubusercontent.com/rootedetc/nactopus-demo-source/main/packages/nac_doom-1.1.0.tar.gz",
+      "sha256": "df8be5ecc1fef22c2a5bc783ee291f7687c5b7d669d30b0969d535baa6f377eb"
     },
     {
       "id": "nac_sysinfo",
@@ -114,7 +114,7 @@
         }
       ],
       "summary": "Show uptime and system details on demand.",
-      "icon_url": "https://raw.githubusercontent.com/rootedetc/nactopus-demo-repo/main/icons/nac_sysinfo.png",
+      "icon_url": "https://raw.githubusercontent.com/rootedetc/nactopus-demo-source/main/icons/nac_sysinfo.png",
       "changelog": [
         {
           "version": "1.1.0",
@@ -126,8 +126,8 @@
         }
       ],
       "example": false,
-      "url": "https://raw.githubusercontent.com/rootedetc/nactopus-demo-repo/main/packages/nac_sysinfo-1.1.0.tar.gz",
-      "sha256": "6a2e49a2b1d3b77709ee347b9d65c0db3602f8a83d66e29eb75c629cdeef7438"
+      "url": "https://raw.githubusercontent.com/rootedetc/nactopus-demo-source/main/packages/nac_sysinfo-1.1.0.tar.gz",
+      "sha256": "f064c59d6e16ec4e69a8caaabe1b4c6847e13cc7ab5ecc20a9b66845b78e3242"
     }
   ]
 }

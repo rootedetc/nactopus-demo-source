@@ -13,7 +13,7 @@ if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", tag):
 
 root = Path(__file__).resolve().parents[1]
 catalog = json.loads((root / "index.json").read_text())
-base = f"https://github.com/rootedetc/nactopus-demo-repo/releases/download/{tag}"
+base = f"https://github.com/rootedetc/nactopus-demo-source/releases/download/{tag}"
 assets = {}
 for package in catalog["packages"]:
     name = f"{package['id']}-{package['version']}.tar.gz"
