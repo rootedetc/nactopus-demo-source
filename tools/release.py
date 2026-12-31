@@ -1,4 +1,4 @@
-"""Build a self-contained GitHub release from the Nactopus Demo Repository feed."""
+"""Build a self-contained GitHub release from the Nactopus Demo Source feed."""
 import argparse
 import hashlib
 import json
