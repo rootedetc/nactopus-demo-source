@@ -14,7 +14,7 @@ Nactopus ships with two pre-installed sources on PSA NAC:
 | **NAC DOOM** | `nac_doom` | `1.1.0` | `app` | `44.07.33.32` |
 | **NAC System Info** | `nac_sysinfo` | `1.1.0` | `utility` | `44.07.33.32` |
 
-- **NAC DOOM** — playable DOOM inside PSA NAC with native QtQuick touch controls, USB gamepad support, and flash-safe tmpfs rendering. No commercial WADs (`doom.wad` / `doom2.wad`) or copyrighted Peugeot stock QML files are bundled. Supply your own authorized IWAD (`doom1.wad` or `freedoom1.wad`) in `/opt/nac-doom/wad/`, and a trusted parking check executable at `/opt/nac-doom/system/is-parked` when `parked_only` is enabled.
+- **[NAC DOOM](https://github.com/rootedetc/doom-psa-nac)** — playable DOOM inside PSA NAC with native QtQuick touch controls, USB gamepad support, and flash-safe tmpfs rendering. See the [official NAC DOOM repository](https://github.com/rootedetc/doom-psa-nac) for source and project details. No commercial WADs (`doom.wad` / `doom2.wad`) or copyrighted Peugeot stock QML files are bundled. Supply your own authorized IWAD (`doom1.wad` or `freedoom1.wad`) in `/opt/nac-doom/wad/`, and a trusted parking check executable at `/opt/nac-doom/system/is-parked` when `parked_only` is enabled.
 - **NAC System Info** — an on-demand shell utility that prints uptime and optional system details. The sample interval setting demonstrates a slider without starting a background service.
 
 ## Publishing
