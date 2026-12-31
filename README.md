@@ -1,9 +1,9 @@
-# Official Nactopus Repository
+# Nactopus Demo Repository
 
-Nactopus ships with two sources on PSA NAC Wave 3/4:
+Nactopus ships with two pre-installed sources on PSA NAC Wave 3/4:
 
-1. **Main built-in source — [`rootedetc/Nactopus`](https://github.com/rootedetc/Nactopus).** The Nactopus project repository itself. It is the official, verified, primary built-in source that delivers Nactopus self-updates directly on the NAC and cannot be removed or uninstalled by users.
-2. **Pre-installed Official Nactopus Repo — [`rootedetc/nactopus-official-repo`](https://github.com/rootedetc/nactopus-official-repo) (this repository).** Pre-installed alongside the main source and holds showcase/demo packages (`nac_doom`, `nac_sysinfo`). It does **not** hold core or critical Nactopus dependencies; its role is to be the official demo/reference source showing developers how to structure and publish their own Nactopus repository. Users can disable it in Sources.
+1. **Nactopus — [`rootedetc/Nactopus`](https://github.com/rootedetc/Nactopus) (`nactopus`).** The official built-in Nactopus source providing automatic self-updates to Nactopus itself. It cannot be removed or uninstalled by users.
+2. **Nactopus Demo Repository — [`rootedetc/nactopus-official-repo`](https://github.com/rootedetc/nactopus-official-repo) (this repository).** The pre-installed, removable showcase/demo repository holding demo apps (`nac_doom`, `nac_sysinfo`). It does **not** hold core or critical Nactopus dependencies; its role is to demonstrate how a clean Nactopus repository and GitHub publishing workflow are structured. Users can disable or remove it in Sources.
 
 **No account or signing key is required.** Refresh the Store and choose which packages to install.
 

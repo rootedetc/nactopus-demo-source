@@ -1,4 +1,4 @@
-"""Build a self-contained GitHub release from the official feed."""
+"""Build a self-contained GitHub release from the Nactopus Demo Repository feed."""
 import argparse
 import hashlib
 import json
@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("tag", help="Release tag, e.g. v0.3.0")
+parser.add_argument("tag", help="Release tag, e.g. v0.1.0")
 tag = parser.parse_args().tag
 if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", tag):
     parser.error("Expected vX.Y.Z")
