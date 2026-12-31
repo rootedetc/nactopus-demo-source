@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repo": {
     "name": "Nactopus Demo Repository",
-    "description": "Optional demo packages for Nactopus on PSA NAC Wave 3/4.",
+    "description": "Optional demo packages for Nactopus on PSA NAC (Wave and firmware compatibility is still being tested).",
     "maintainer": "rootedetc",
     "url": "https://raw.githubusercontent.com/rootedetc/nactopus-demo-repo/main/index.json",
     "official": true,
