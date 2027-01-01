@@ -128,6 +128,42 @@
       "example": false,
       "url": "https://raw.githubusercontent.com/rootedetc/nactopus-demo-source/main/packages/nac_sysinfo-1.1.0.tar.gz",
       "sha256": "f064c59d6e16ec4e69a8caaabe1b4c6847e13cc7ab5ecc20a9b66845b78e3242"
+    },
+    {
+      "id": "hr_radio_logos",
+      "name": "Croatian Radio Logos",
+      "author": "rootedetc",
+      "description": "Croatian FM radio station logos (RDS PI codes) for PSA NAC head units: 138 stations (276 standardized 256x256 PNG and TGA tiles) installed to stationLogos/HRV without overwriting factory files.",
+      "summary": "138 Croatian FM radio station logos (RDS PI codes) for PSA NAC.",
+      "version": "1.0.1",
+      "category": "audio",
+      "icon": "payload/icon.png",
+      "icon_url": "https://raw.githubusercontent.com/rootedetc/nactopus-demo-source/main/icons/hr_radio_logos.png",
+      "changelog": [
+        {
+          "version": "1.0.1",
+          "notes": "Croatian FM radio station logos (138 stations, 276 PNG/TGA tiles) packaged as a reversible Nactopus tweak."
+        }
+      ],
+      "firmware": [
+        "21.08.90.52",
+        "31.09.46.62",
+        "42.01.37.32",
+        "42.01.72.32",
+        "42.03.31.32",
+        "42.03.33.42",
+        "44.06.44.22",
+        "44.07.05.22",
+        "44.07.33.32"
+      ],
+      "hardware": [],
+      "conflicts": [],
+      "payload_sha256": "e4c59b5091be5db8bc023c9d10cc0ced1447b20c2dcabb85998ff372bbeece24",
+      "requires_reboot": true,
+      "settings_schema": [],
+      "example": false,
+      "url": "https://raw.githubusercontent.com/rootedetc/nactopus-demo-source/main/packages/hr_radio_logos-1.0.1.tar.gz",
+      "sha256": "3b60584dece24ad62065d45d55e574b325143da515e541dcc637ada1b60cdb08"
     }
   ]
 }
