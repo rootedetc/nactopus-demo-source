@@ -21,4 +21,9 @@ Nactopus ships with two pre-installed sources on PSA NAC:
 
 ## Publishing your own source
 
-This demo source is a working example you can copy. See [Publish your own Nactopus source](PUBLISHING.md) for a complete GitHub Actions workflow and steps to create, validate and publish your own source repository.
+This demo source is a working example you can copy. See the documentation in [`rootedetc/Nactopus`](https://github.com/rootedetc/Nactopus/tree/main/docs):
+
+- [Hosting and publishing a repository](https://github.com/rootedetc/Nactopus/blob/main/docs/HOSTING_A_REPO.md) — GitHub Actions workflow and release publishing
+- [Creating packages](https://github.com/rootedetc/Nactopus/blob/main/docs/CREATING_PACKAGES.md) — creating, validating, and packing packages
+- [Package specification](https://github.com/rootedetc/Nactopus/blob/main/docs/PACKAGE_SPEC.md) — manifest and catalog format
+- [Sources guide](https://github.com/rootedetc/Nactopus/blob/main/docs/SOURCES.md) — adding sources, optional signing, and Discover submission
